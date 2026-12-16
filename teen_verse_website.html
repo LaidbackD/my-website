@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#eff56a" />
+  <title>Teen Verse — The new voice of growing up</title>
+  <style>
+    :root {
+      --lime: #eff56a;
+      --ink: #050505;
+      --paper: #f7f7ef;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--lime);
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    .announcement {
+      height: 45px;
+      background: #050505;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      font-size: 11px;
+      letter-spacing: 1.7px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .announcement a { color: inherit; text-underline-offset: 3px; }
+    .dismiss {
+      position: absolute;
+      right: 22px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: white;
+      background: none;
+      border: 0;
+      font-size: 24px;
+      line-height: 1;
+      cursor: pointer;
+    }
+    header {
+      min-height: calc(100vh - 45px);
+      position: relative;
+      overflow: hidden;
+      padding: 28px 26px 24px;
+      display: grid;
+      grid-template-columns: minmax(340px, 31%) 1fr;
+      grid-template-rows: auto 1fr;
+      column-gap: 0;
+    }
+    nav {
+      grid-column: 1 / -1;
+      grid-row: 1;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: clamp(18px, 2.3vw, 38px);
+      min-height: 44px;
+      padding: 0 0 18px;
+      z-index: 3;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.3px;
+      text-transform: uppercase;
+    }
+    nav a { color: inherit; text-decoration: none; }
+    nav a:hover { text-decoration: underline; text-underline-offset: 5px; }
+    .menu-dot {
+      border: 1px solid var(--ink);
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 11px;
+      margin-left: 2px;
+    }
+    .brand {
+      position: absolute;
+      z-index: 2;
+      left: 24px;
+      top: 30px;
+      font-size: clamp(90px, 14.2vw, 205px);
+      line-height: .76;
+      letter-spacing: -.105em;
+      font-weight: 950;
+      transform: scaleX(.94);
+      transform-origin: left top;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+    .left-panel {
+      grid-column: 1;
+      grid-row: 2;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: flex-start;
+      padding: 0 22px 0 0;
+      min-height: 620px;
+      z-index: 1;
+    }
+    .butterfly {
+      width: clamp(125px, 17vw, 245px);
+      margin: 0 0 auto 42px;
+      padding-top: 150px;
+      filter: drop-shadow(0 1px 0 rgba(0,0,0,.08));
+    }
+    .tagline {
+      font-size: clamp(35px, 3.6vw, 54px);
+      line-height: 1.12;
+      letter-spacing: -.055em;
+      font-weight: 500;
+      max-width: 410px;
+      margin: 0 0 34px;
+    }
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--ink);
+      color: white;
+      border-radius: 13px;
+      padding: 21px 31px;
+      min-width: 188px;
+      min-height: 60px;
+      text-decoration: none;
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      transition: transform .2s ease, background .2s ease;
+    }
+    .cta:hover { transform: translateY(-3px); background: #292929; }
+    .hero-image {
+      grid-column: 2;
+      grid-row: 2;
+      align-self: stretch;
+      min-height: 620px;
+      margin-top: 52px;
+      overflow: hidden;
+      border-radius: 0 0 0 30px;
+      position: relative;
+      background: #d6dfc9;
+    }
+    .hero-image img {
+      width: 100%;
+      height: 100%;
+      min-height: 620px;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+    .image-caption {
+      position: absolute;
+      left: 22px;
+      bottom: 20px;
+      padding: 9px 12px;
+      border-radius: 3px;
+      background: rgba(0,0,0,.56);
+      color: white;
+      font-size: 10px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      opacity: 0;
+      transition: opacity .2s ease;
+    }
+    .hero-image:hover .image-caption { opacity: 1; }
+    .below {
+      background: var(--paper);
+      padding: 90px max(7vw, 26px);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+    }
+    .below h2 {
+      margin: 0;
+      font-size: clamp(38px, 5vw, 70px);
+      letter-spacing: -.07em;
+      line-height: .98;
+    }
+    .below p {
+      max-width: 540px;
+      font-size: 18px;
+      line-height: 1.55;
+      margin: 0;
+    }
+    footer {
+      background: #050505;
+      color: white;
+      padding: 28px;
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      font-size: 11px;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+    }
+    @media (min-width: 1500px) {
+      header { min-height: 900px; }
+      .hero-image, .hero-image img, .left-panel { min-height: 720px; }
+    }
+    @media (max-width: 850px) {
+      header {
+        min-height: auto;
+        padding: 18px 18px 22px;
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto auto;
+      }
+      nav {
+        grid-column: 1;
+        grid-row: 1;
+        justify-content: flex-end;
+        gap: 15px;
+        padding: 0 0 24px;
+        font-size: 10px;
+      }
+      nav a:nth-child(2), nav a:nth-child(4), nav a:nth-child(5) { display: none; }
+      .brand {
+        top: 72px;
+        left: 15px;
+        font-size: clamp(72px, 18vw, 145px);
+      }
+      .hero-image {
+        grid-column: 1;
+        grid-row: 2;
+        margin-top: 95px;
+        min-height: 430px;
+        border-radius: 0 0 0 22px;
+      }
+      .hero-image img { min-height: 430px; }
+      .left-panel {
+        grid-column: 1;
+        grid-row: 3;
+        min-height: 0;
+        padding: 28px 0 0;
+        display: grid;
+        grid-template-columns: 110px 1fr;
+        column-gap: 18px;
+        align-items: center;
+      }
+      .butterfly {
+        width: 105px;
+        margin: 0;
+        padding: 0;
+        grid-row: 1 / 3;
+      }
+      .tagline {
+        font-size: clamp(31px, 7vw, 46px);
+        margin: 0 0 18px;
+      }
+      .cta { min-height: 54px; padding: 16px 23px; width: fit-content; }
+      .below { grid-template-columns: 1fr; padding: 65px 24px; gap: 22px; }
+      footer { flex-direction: column; }
+    }
+    @media (max-width: 430px) {
+      .announcement { height: 38px; font-size: 9px; }
+      header { padding: 14px 13px 20px; }
+      nav { gap: 12px; font-size: 9px; }
+      .brand { top: 76px; font-size: 18vw; }
+      .hero-image { margin-top: 75px; min-height: 350px; }
+      .hero-image img { min-height: 350px; }
+      .left-panel { grid-template-columns: 82px 1fr; gap: 12px; }
+      .butterfly { width: 80px; }
+      .tagline { font-size: 30px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="announcement" id="announcement">
+    <span>WELCOME TO TEEN VERSE — <a href="#about">DISCOVER MORE</a></span>
+    <button class="dismiss" aria-label="Close announcement" onclick="document.getElementById('announcement').remove()">×</button>
+  </div>
+
+  <header id="home">
+    <nav aria-label="Main navigation">
+      <a href="#community">Community</a>
+      <a href="#stories">Stories</a>
+      <a href="#about">About</a>
+      <a href="#write">Write with us</a>
+      <a href="#contact">Contact</a>
+      <span class="menu-dot" aria-label="Menu">0</span>
+    </nav>
+
+    <div class="brand">TeenVerse</div>
+
+    <section class="left-panel">
+      <svg class="butterfly" viewBox="0 0 220 180" role="img" aria-label="Decorative butterfly">
+        <path d="M108 87 C55 3 8 18 21 73 C27 101 61 111 103 98 C48 111 44 164 78 164 C103 163 111 127 108 96 C118 133 140 168 169 148 C202 125 174 91 119 91 C177 92 207 66 187 34 C163 -2 127 30 108 87Z" fill="#b6e7c2" stroke="#111" stroke-width="5"/>
+        <path d="M108 88 C76 43 48 43 42 68 C39 87 68 96 105 94 M111 91 C139 42 169 36 177 61 C184 83 151 94 114 97 M106 99 C81 122 74 145 88 151 C105 157 111 128 109 100 M116 99 C140 119 154 140 166 128 C177 115 146 98 116 96" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round"/>
+        <path d="M107 86 C95 54 88 28 99 14 M113 86 C126 51 137 31 151 24" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="72" cy="70" r="7" fill="#48a86d"/><circle cx="151" cy="69" r="7" fill="#48a86d"/>
+        <circle cx="89" cy="127" r="6" fill="#48a86d"/><circle cx="145" cy="124" r="6" fill="#48a86d"/>
+      </svg>
+      <div>
+        <h1 class="tagline">The new voice<br>of growing up</h1>
+        <a class="cta" href="#stories">Explore Teen Verse</a>
+      </div>
+    </section>
+
+    <div class="hero-image">
+      <img
+        src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1800&q=88"
+        alt="A group of friends spending time together outdoors"
+        fetchpriority="high"
+      />
+      <span class="image-caption">A space to learn, create and belong</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="below" id="about">
+      <h2>A space to find your voice.</h2>
+      <p>Teen Verse is a growing community for young people to explore ideas, share stories, build skills and learn from one another. From knowledge and creativity to conversations that matter, there's room here for every curious mind.</p>
+    </section>
+    <section class="below" id="stories" style="background:#eff56a">
+      <h2>Read something.<br>Make something.</h2>
+      <p>Discover stories, thoughtful articles, fresh perspectives and practical ideas from young voices. Have something to say? Your next idea could be the beginning of something great.</p>
+    </section>
+    <section class="below" id="write">
+      <h2>Your voice belongs here.</h2>
+      <p>We're building a place where young people can practise expressing themselves and share original work. Submissions should be original and are reviewed before publication.</p>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <span>TEEN VERSE — LEARN. CREATE. EXPRESS. EVOLVE.</span>
+    <a href="#home" style="color:white">Back to top ↑</a>
+  </footer>
+</body>
+</html>
